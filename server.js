@@ -62,4 +62,14 @@ app.delete('/api/tareas/:id', authRequired, async (req, res) => {
     res.send({ ok: true });
 });
 
+app.get('/api/user-info', authRequired, async (req, res) => {
+    const user = await db.get('SELECT email FROM usuarios WHERE id = ?', [req.cookies.user_id]);
+    res.json(user);
+});
+
+app.post('/api/logout', (req, res) => {
+    res.clearCookie('user_id');
+    res.send({ ok: true });
+});
+
 app.listen(3000, () => console.log("http://localhost:3000"));

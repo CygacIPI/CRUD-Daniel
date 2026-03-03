@@ -2,11 +2,31 @@ const taskInput = document.getElementById('taskInput');
 const taskList = document.getElementById('taskList');
 
 async function verificarSesion() {
-    const res = await fetch('/api/tareas');
+    const res = await fetch('/api/user-info');
     if (res.status === 401) {
         window.location.href = 'login.html';
     } else {
-        cargarTareas(); 
+        const data = await res.json();
+        setupNavbar(data.email); 
+        cargarTareas();
+    }
+}
+
+function setupNavbar(email) {
+    const abbrElement = document.getElementById('userEmailAbbr');
+    const avatarElement = document.getElementById('navAvatar');
+
+    const abbr = email.split('@')[0].substring(0, 2).toUpperCase();
+    abbrElement.innerText = email; 
+    
+
+    avatarElement.src = `https://ui-avatars.com/api/?name=${abbr}&background=667eea&color=fff`;
+}
+
+async function logout() {
+    if (confirm("¿Seguro que quieres cerrar sesión?")) {
+        await fetch('/api/logout', { method: 'POST' });
+        window.location.href = 'login.html';
     }
 }
 
