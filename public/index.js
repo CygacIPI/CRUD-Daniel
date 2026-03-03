@@ -34,7 +34,7 @@ verificarSesion();
 
 async function cargarTareas() {
     const res = await fetch('/api/tareas');
-    if (res.status === 401) window.location.href = 'login.html'; // Si no hay sesión, al login
+    if (res.status === 401) window.location.href = 'login.html';
     const tareas = await res.json();
     taskList.innerHTML = '';
     tareas.forEach(t => renderTarea(t));

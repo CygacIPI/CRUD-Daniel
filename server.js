@@ -41,7 +41,7 @@ app.post('/api/login', async (req, res) => {
     const { email, password } = req.body;
     const user = await db.get('SELECT * FROM usuarios WHERE email = ?', [email]);
     if (user && await bcrypt.compare(password, user.password)) {
-        res.cookie('user_id', user.id, { httpOnly: true }); // Crear sesión
+        res.cookie('user_id', user.id, { httpOnly: true });
         res.send({ ok: true });
     } else { res.status(401).send("Credenciales inválidas"); }
 });
