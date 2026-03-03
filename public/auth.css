@@ -1,0 +1,54 @@
+/* Heredamos el fondo oscuro que ya usas */
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #1d1d1dff 0%, #000000ff 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+.auth-container {
+    background: rgba(255, 255, 255, 0.05); /* Efecto cristal */
+    backdrop-filter: blur(10px);
+    padding: 40px;
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+}
+
+h2 { color: white; margin-bottom: 25px; }
+
+input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 5px;
+    color: white;
+    font-size: 16px;
+}
+
+input:focus { outline: none; border-color: #667eea; }
+
+button {
+    width: 100%;
+    padding: 12px;
+    background: #667eea;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover { background: #5a6fd8; }
+
+p { color: #888; margin-top: 15px; }
+
+a { color: #667eea; text-decoration: none; }
