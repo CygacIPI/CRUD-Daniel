@@ -1,20 +1,17 @@
 const taskInput = document.getElementById('taskInput');
 const taskList = document.getElementById('taskList');
 
-// Función para verificar si hay sesión antes de mostrar nada
 async function verificarSesion() {
     const res = await fetch('/api/tareas');
     if (res.status === 401) {
-        // Si el servidor dice que no hay sesión, mandamos al login
         window.location.href = 'login.html';
     } else {
-        cargarTareas(); // Si todo está bien, cargamos los datos
+        cargarTareas(); 
     }
 }
 
 verificarSesion();
 
-// Cargar tareas al abrir
 async function cargarTareas() {
     const res = await fetch('/api/tareas');
     if (res.status === 401) window.location.href = 'login.html'; // Si no hay sesión, al login

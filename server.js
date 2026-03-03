@@ -8,11 +8,10 @@ const path = require('path');
 const app = express();
 app.use(express.json());
 app.use(cookieParser());
-app.use(express.static('public')); // Sirve tus carpetas HTML/CSS
+app.use(express.static('public')); 
 
 let db;
 
-// Conexión a Base de Datos
 (async () => {
     db = await open({
         filename: './database/tareas.db',
@@ -63,4 +62,4 @@ app.delete('/api/tareas/:id', authRequired, async (req, res) => {
     res.send({ ok: true });
 });
 
-app.listen(3000, () => console.log("🔥 http://localhost:3000"));
+app.listen(3000, () => console.log("http://localhost:3000"));

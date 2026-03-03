@@ -1,4 +1,3 @@
-/* Heredamos el fondo oscuro que ya usas */
 body {
     font-family: 'Arial', sans-serif;
     background: linear-gradient(135deg, #1d1d1dff 0%, #000000ff 100%);
@@ -10,7 +9,7 @@ body {
 }
 
 .auth-container {
-    background: rgba(255, 255, 255, 0.05); /* Efecto cristal */
+    background: rgba(255, 255, 255, 0.05); 
     backdrop-filter: blur(10px);
     padding: 40px;
     border-radius: 15px;
